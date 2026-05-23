@@ -18,8 +18,8 @@
     }
 
     // Aquí va el código para actualizar el autor usando una consulta preparada
-    $stmt = $conn->prepare("UPDATE autores SET nombre = ?, apellido = ?, nacionalidad = ?, fecha_nacimiento = ? WHERE id = ?"); // Aquí hacemos una consulta preparada utilizando UPDATE para actualizar los datos del autor. Los signos "?" son marcadores de posición para los valores que se pasarán posteriormente.
-    $stmt->bind_param("ssssi", $nombre, $apellido, $nacionalidad, $fecha_nacimiento, $id); // Aquí le pasamos los valores de los marcadores de posición a nuestra consulta previamente preparada. "ssssi".
+    $stmt = $conn->prepare("UPDATE autores SET nombre = ?, apellido = ?, nacionalidad = ?, fecha_nacimiento = ? WHERE id = ?");
+    $stmt->bind_param("ssssi", $nombre, $apellido, $nacionalidad, $fecha_nacimiento, $id);
     if($stmt->execute()){
         header("Location:index.php?success=" . urlencode("Autor actualizado exitosamente"));
         exit;
@@ -27,6 +27,6 @@
         header("Location: index.php?error=" .urlencode("Error al actualizar el autor: " . $stmt->error));
         exit;
     }
-    $stmt->close(); // Cerramos la consulta preparada
-    $conn->close(); // Cerramos la conexión a la base de datos
+    $stmt->close();
+    $conn->close();
 ?>
